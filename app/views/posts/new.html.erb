@@ -1,0 +1,30 @@
+<h1>New Post</h1>
+
+<%= form_with(model: @post, local: true) do |form| %>
+  <% if @post.errors.any? %>
+    <div id="error_explanation" style="padding: 10px; margin-bottom: 20px;">
+      <h2><%= pluralize(@post.errors.count, "error") %> prohibited this post from being saved:</h2>
+      <ul>
+        <% @post.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div style="margin-bottom: 15px;">
+    <%= form.label :title, style: "display: block; margin-bottom: 5px;" %>
+    <%= form.text_field :title, style: "width: 20%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" %>
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <%= form.label :content, style: "display: block; margin-bottom: 5px;" %>
+    <%= form.text_area :content, style: "width: 20%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" %>
+  </div>
+
+  <div>
+    <%= form.submit 'Create Post' %>
+  </div>
+<% end %>
+
+<%= link_to 'Back to Posts', posts_path, style: "text-decoration: none; margin-top: 10px;" %>
